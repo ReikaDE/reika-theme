@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 ReikaDE contributors
+# SPDX-License-Identifier: MIT
+#
+# Color pairs the design tokens promise to keep readable, taken from the
+# usage notes in tokens.json. The generator fails the build if any pair falls
+# below its minimum (WCAG 2 contrast ratio).
+#
+#   fg      the token drawn on top (text, icon, or control edge)
+#   bg      the grounds it is drawn on
+#   min     minimum ratio; defaults to 4.5 for text and 3.0 for non-text
+#   kind    "text" (default) or "non-text"
+#   themes  limits the pair to these theme IDs (default: every theme)
+#   over    for translucent grounds: opaque backdrops to composite the ground
+#           over first; the pair must hold over each of them
+
+# "Primary text and icons on every surface (11:1 or better in both themes)."
+[[pair]]
+fg = "ink"
+bg = ["surface-000", "surface-100", "surface-200", "surface-300", "surface-400"]
+min = 11.0
+
+# "4.7:1+ on every surface in both themes."
+[[pair]]
+fg = "ink-muted"
+bg = ["surface-000", "surface-100", "surface-200", "surface-300", "surface-400"]
+min = 4.7
+
+# "Text in cyan reads on every surface (4.9:1+)."
+[[pair]]
+fg = "cyan"
+bg = ["surface-000", "surface-100", "surface-200", "surface-300", "surface-400"]
+min = 4.9
+
+# "Reads on every surface." (amber)
+[[pair]]
+fg = "amber"
+bg = ["surface-000", "surface-100", "surface-200", "surface-300", "surface-400"]
+
+# Magenta and danger: "Night: text only on surface-000 to surface-300.
+# Smog: reads on every surface." surface-400 itself allows only ink,
+# ink-muted, cyan, and amber text, so it is left out in both themes.
+[[pair]]
+fg = "magenta"
+bg = ["surface-000", "surface-100", "surface-200", "surface-300"]
+
+[[pair]]
+fg = "danger"
+bg = ["surface-000", "surface-100", "surface-200", "surface-300"]
+
+# "Text and icons on cyan, amber, phosphor, magenta or danger fills.
+# Night: the void (5.7:1+). Smog: warm white (7:1+)."
+[[pair]]
+fg = "on-neon"
+bg = ["cyan", "amber", "phosphor", "magenta", "danger"]
+min = 5.7
+themes = ["night"]
+
+[[pair]]
+fg = "on-neon"
+bg = ["cyan", "amber", "phosphor", "magenta", "danger"]
+min = 7.0
+themes = ["smog"]
+
+# "ink on plate holds 4.5:1 over any wallpaper": plate composited over black
+# and over white bounds every backdrop.
+[[pair]]
+fg = "ink"
+bg = ["plate"]
+over = ["#000000", "#ffffff"]
+
+# "Borders of controls ... on surface-100 and surface-200; 3:1 or better."
+[[pair]]
+kind = "non-text"
+fg = "line-strong"
+bg = ["surface-100", "surface-200"]
