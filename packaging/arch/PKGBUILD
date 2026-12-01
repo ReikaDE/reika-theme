@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 ReikaDE contributors
+# SPDX-License-Identifier: MIT
+#
+# Builds the latest commit on GitHub, or the one that is checked out in
+# REIKA_SRC (what is not committed is left out):
+#
+#   REIKA_SRC=~/ReikaDE/reika-theme makepkg -s
+
+pkgname=reika-theme
+pkgver=0.1.0.r0.g0000000
+pkgrel=1
+pkgdesc="Reika DE's themes"
+arch=(any)
+url="https://github.com/ReikaDE/reika-theme"
+license=(MIT)
+makedepends=(git just python)
+source=("${pkgname}::git+${REIKA_SRC:+file://}${REIKA_SRC:-ssh://git@github.com/ReikaDE/reika-theme.git}")
+sha256sums=(SKIP)
+
+pkgver() {
+  cd "${pkgname}"
+  printf '0.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cd "${pkgname}"
+  just build
+}
+
+check() {
+  cd "${pkgname}"
+  just test
+}
+
+package() {
+  cd "${pkgname}"
+  just destdir="${pkgdir}" prefix=/usr install
+  install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}" LICENSES/MIT.txt
+}

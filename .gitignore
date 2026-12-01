@@ -2,3 +2,6 @@
 __pycache__/
 bin/
 obj/
+# What makepkg leaves.
+/packaging/arch/*
+!/packaging/arch/PKGBUILD
