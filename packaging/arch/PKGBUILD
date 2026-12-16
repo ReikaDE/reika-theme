@@ -14,7 +14,7 @@ arch=(any)
 url="https://github.com/ReikaDE/reika-theme"
 license=(MIT)
 makedepends=(git just python)
-source=("${pkgname}::git+${REIKA_SRC:+file://}${REIKA_SRC:-ssh://git@github.com/ReikaDE/reika-theme.git}")
+source=("${pkgname}::git+${REIKA_SRC:+file://}${REIKA_SRC:-https://github.com/ReikaDE/reika-theme.git}")
 sha256sums=(SKIP)
 
 pkgver() {

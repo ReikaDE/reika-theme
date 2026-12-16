@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   generator:
@@ -27,5 +28,10 @@ jobs:
         with:
           name: theme
           path: build/
+  package:
+    # The Arch package, built from source, installed, and started: slow, so
+    # on main and on demand.
+    if: github.event_name != 'pull_request'
+    uses: ReikaDE/reika-epoch/.github/workflows/package.yml@main
   reuse:
     uses: ReikaDE/reika-epoch/.github/workflows/reuse.yml@main
